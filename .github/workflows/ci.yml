@@ -34,11 +34,14 @@ jobs:
       - name: Run Track-2 online eval if credentials are configured
         env:
           LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
+          LITELLM_BASE_URL: ${{ secrets.LITELLM_BASE_URL }}
+          TRACK2_TIERS: "tier-standard-azure,tier-premium-azure,tier-opensource"
+          TRACK2_LIMIT: "10"
         run: |
           if [ -z "$LITELLM_API_KEY" ]; then
-            echo "No LLM credentials: Track-2 (tree vs baseline on the gold set) is skipped."
-            echo "The online lane is wired with MVP-live (story S8.2)."
+            echo "No LLM credentials: Track-2 (tree vs baseline across model tiers) is skipped."
+            echo "Provide LITELLM_API_KEY / LITELLM_BASE_URL secrets to run it."
             exit 0
           fi
           uv sync --group dev --extra live
-          uv run python -m evals.golden
+          uv run python -m evals.track2

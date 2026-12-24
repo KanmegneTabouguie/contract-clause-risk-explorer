@@ -46,12 +46,21 @@ class LiteLLMExplorer:
         *,
         complete: CompletionFn | None = None,
         max_tokens: int = 800,
+        api_base: str | None = None,
+        api_key: str | None = None,
     ) -> None:
         self.model = model
         self._complete = complete or _default_completion
         self._max_tokens = max_tokens
+        self._api_base = api_base
+        self._api_key = api_key
 
     def _ask(self, prompt: Prompt, system: str, data: dict[str, object]) -> str:
+        extra: dict[str, Any] = {}
+        if self._api_base:  # reach an OpenAI-compatible gateway (e.g. LiteLLM)
+            extra["api_base"] = self._api_base
+        if self._api_key:
+            extra["api_key"] = self._api_key
         response = self._complete(
             model=self.model,
             temperature=0,
@@ -64,6 +73,7 @@ class LiteLLMExplorer:
             ],
             response_format={"type": "json_object"},
             metadata={"prompt": prompt.identity()},
+            **extra,
         )
         content = response.choices[0].message.content
         if not isinstance(content, str):

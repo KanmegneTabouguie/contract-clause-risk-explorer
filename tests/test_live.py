@@ -68,3 +68,17 @@ def test_prompt_identity_on_every_generation() -> None:
     names = {call["metadata"]["prompt"]["name"] for call in sink}
     assert names == {"clause.branch", "clause.score"}
     assert all(call["metadata"]["prompt"]["hash"] for call in sink)
+
+
+def test_gateway_credentials_are_forwarded() -> None:
+    sink: list[dict[str, Any]] = []
+    good = '{"likelihood":"med","impact":"high","quotes":["expire next month"]}'
+    explorer = LiteLLMExplorer(
+        "tier-standard-azure",
+        complete=_completion(_READING, good, sink),
+        api_base="http://localhost:4000/v1",
+        api_key="key",
+    )
+    _run(explorer, "Options expire next month.")
+    assert all(call["api_base"] == "http://localhost:4000/v1" for call in sink)
+    assert all(call["api_key"] == "key" for call in sink)

@@ -18,14 +18,31 @@ class FixtureClause(Model):
     source: str
 
 
-@lru_cache(maxsize=1)
-def load_cuad_fixture() -> tuple[FixtureClause, ...]:
+class GoldClause(Model):
+    """A Track-2 case: CUAD clause text + an authored riskier reading and the
+    stated criterion for why it is riskier (input and answer are not both
+    self-authored - see the gold set's own bias note).
+    """
+
+    id: str
+    category: CuadCategory
+    clause_text: str
+    riskier_reading: str
+    criterion: str
+
+
+def _read(name: str) -> dict[str, object]:
     raw = (
         resources.files("contract_clause_risk_explorer")
-        .joinpath("data/cuad_fixture.json")
+        .joinpath(f"data/{name}")
         .read_text(encoding="utf-8")
     )
-    payload = json.loads(raw)
+    return dict(json.loads(raw))
+
+
+@lru_cache(maxsize=1)
+def load_cuad_fixture() -> tuple[FixtureClause, ...]:
+    payload = _read("cuad_fixture.json")
     return tuple(
         FixtureClause(
             id=item["id"],
@@ -33,5 +50,20 @@ def load_cuad_fixture() -> tuple[FixtureClause, ...]:
             clause_text=item["clause_text"],
             source=item["source"],
         )
-        for item in payload["clauses"]
+        for item in payload["clauses"]  # type: ignore[attr-defined]
+    )
+
+
+@lru_cache(maxsize=1)
+def load_gold_set() -> tuple[GoldClause, ...]:
+    payload = _read("gold_set.json")
+    return tuple(
+        GoldClause(
+            id=item["id"],
+            category=CuadCategory(item["category"]),
+            clause_text=item["clause_text"],
+            riskier_reading=item["riskier_reading"],
+            criterion=item["criterion"],
+        )
+        for item in payload["clauses"]  # type: ignore[attr-defined]
     )

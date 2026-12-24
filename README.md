@@ -54,8 +54,16 @@ uv run --extra live python -m contract_clause_risk_explorer --model openai/gpt-4
   Recall@3** over a committed fixture of real labelled clauses. Current recall
   **0.80** (24/30); the misses are paraphrased or counterintuitively-labelled
   clauses a keyword screen cannot catch - the honest motivation for the model path.
-- **Track 2 - online (MVP-live):** tree vs the fair single-pass baseline on a
-  bespoke gold set (Langfuse). Directional at this scale.
+- **Track 2 - online:** tree vs the fair single-pass baseline on a bespoke gold
+  set of 33 ambiguous clauses (CUAD text, authored riskier readings), judged by an
+  LLM. The harness is **parameterized by model tier** and emits a quality-vs-cost
+  table across candidates (`tier-standard-azure` / `tier-premium-azure` /
+  `tier-opensource` - never a Claude tier, those are out of credit), so the model
+  choice is a reproducible artifact. Directional at this scale.
+
+```sh
+uv run --extra live python -m evals.track2   # needs LITELLM_API_KEY + LITELLM_BASE_URL
+```
 
 ## Checks
 

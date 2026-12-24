@@ -19,11 +19,22 @@ FIXED_MOMENT = datetime.fromisoformat("2026-01-01T00:00:00+00:00")
 
 
 def build_explorer(model: str | None) -> ExplorerLlmPort:
-    """The offline local screen by default; a LiteLLM explorer when a model is set."""
+    """The offline local screen by default; a LiteLLM explorer when a model is set.
+
+    Gateway credentials and the token cap come from the environment (``Settings``);
+    the model string overrides the configured tier when given explicitly.
+    """
     if model:
         from .infrastructure.live import LiteLLMExplorer
+        from .infrastructure.settings import Settings
 
-        return LiteLLMExplorer(model)
+        settings = Settings.from_env()
+        return LiteLLMExplorer(
+            model,
+            max_tokens=settings.bounds.max_tokens or 800,
+            api_base=settings.litellm_base_url or None,
+            api_key=settings.litellm_api_key or None,
+        )
     from .infrastructure.local import LocalExplorer
 
     return LocalExplorer()
