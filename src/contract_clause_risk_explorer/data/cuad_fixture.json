@@ -1,0 +1,186 @@
+{
+ "_about": "Subset of CUAD (Atticus Project, CC BY 4.0). Real labelled clause excerpts for offline category-detection evaluation. https://github.com/TheAtticusProject/cuad",
+ "_license": "CC BY 4.0",
+ "clauses": [
+  {
+   "id": "cuad-01",
+   "category": "Non-Compete",
+   "clause_text": "When endorsing a non-competitive product, under no circumstances shall CONSULTANT wear, play, use, hold or in any way be associated with an ADAMS GOLF competitor's Product.",
+   "source": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+  },
+  {
+   "id": "cuad-02",
+   "category": "Non-Compete",
+   "clause_text": "Without limiting the foregoing, Consultant agrees to use his or her best efforts (A) to segregate Consultant's",
+   "source": "KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT"
+  },
+  {
+   "id": "cuad-03",
+   "category": "Non-Compete",
+   "clause_text": "You agree that during the term of this Agreement, you will not, without our prior written consent, either directly or indirectly through any other person or entity:",
+   "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+  },
+  {
+   "id": "cuad-04",
+   "category": "Exclusivity",
+   "clause_text": "The Distributor shall not order or purchase Products from any source other than the Company.",
+   "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+  },
+  {
+   "id": "cuad-05",
+   "category": "Exclusivity",
+   "clause_text": "During the term of this Agreement, CONSULTANT shall exclusively play/use the MANDATORY PRODUCT.",
+   "source": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+  },
+  {
+   "id": "cuad-06",
+   "category": "Exclusivity",
+   "clause_text": "Subject to the terms of this Agreement, PPI hereby appoints EKR and EKR agrees to be retained as the exclusive distributor, and Authorized Distributor of Record, of the Products in the Field in the Territory during the Term to market, distribute, warehouse and sell the Products.",
+   "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT "
+  },
+  {
+   "id": "cuad-07",
+   "category": "Anti-Assignment",
+   "clause_text": "No assignment of this Agreement or any right accruing hereunder shall be made by the Distributor in whole or in part, without the prior written consent of the Company, which consent shall not be unreasonably withheld.",
+   "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+  },
+  {
+   "id": "cuad-08",
+   "category": "Anti-Assignment",
+   "clause_text": "[ * ] may [ * ]any of its rights or obligations under this Agreement without the prior written consent of [ * ].",
+   "source": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT"
+  },
+  {
+   "id": "cuad-09",
+   "category": "Anti-Assignment",
+   "clause_text": "Neither ADAMS GOLF nor CONSULTANT shall have the right to grant sublicenses hereunder or to assign, alienate or otherwise transfer any of its rights or obligations hereunder.",
+   "source": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+  },
+  {
+   "id": "cuad-10",
+   "category": "Termination For Convenience",
+   "clause_text": "Either party may terminate this Agreement without cause at any time effective upon thirty (30) days' written notice.",
+   "source": "CENTRACKINTERNATIONALINC_10_29_1999-EX-10.3-WEB SITE HOSTING AGREEMENT"
+  },
+  {
+   "id": "cuad-11",
+   "category": "Termination For Convenience",
+   "clause_text": "Either Consultant or Company may terminate this Agreement upon prior written notice thereof to the other party.",
+   "source": "KIROMICBIOPHARMA,INC_05_11_2020-EX-10.23-CONSULTING AGREEMENT"
+  },
+  {
+   "id": "cuad-12",
+   "category": "Termination For Convenience",
+   "clause_text": "Either Party shall have the right to terminate this Agreement before the end of the Term for its convenience upon [***] written notice to the other Party (and any such termination shall become effective at the end of such [***]); [***].",
+   "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement"
+  },
+  {
+   "id": "cuad-13",
+   "category": "Liquidated Damages",
+   "clause_text": "In the event Subcontractor directly employs or contracts with an employee of EDGE without the consent of EDGE, Subcontractor shall pay as liquidated damages two times the then monthly salary of the employee for a three-month period of time.",
+   "source": "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT"
+  },
+  {
+   "id": "cuad-14",
+   "category": "Liquidated Damages",
+   "clause_text": "The amounts contemplated under Section 16.4 [Liquidated Damages] above is not a penalty and is intended by the parties only as a compensatory remedy for past breaches and not as a preventative remedy to deter future breaches.",
+   "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1"
+  },
+  {
+   "id": "cuad-15",
+   "category": "Liquidated Damages",
+   "clause_text": "In this case, Party B shall pay additional deposit equivalent to the liquidated damages when it pays the liquidated damages.",
+   "source": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement"
+  },
+  {
+   "id": "cuad-16",
+   "category": "Cap On Liability",
+   "clause_text": "Notwithstanding anything to the contrary, in no event shall the [ * ] paid or payable to Distributor by Google pursuant to Clause 4.1 (Payments) exceed the [ * ].",
+   "source": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT"
+  },
+  {
+   "id": "cuad-17",
+   "category": "Cap On Liability",
+   "clause_text": "Notwithstanding the above, the sole remedy of Dova for breach of this Section 4.1.2 shall be (i) the adjustment to the promotion fee as set forth in Section 6.1.2 and (ii) the termination right set out in Section 12.2.2.",
+   "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement"
+  },
+  {
+   "id": "cuad-18",
+   "category": "Cap On Liability",
+   "clause_text": "A Party that breaches this Agreement will only be liable to the other Party for direct damages arising from the breach.",
+   "source": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement"
+  },
+  {
+   "id": "cuad-19",
+   "category": "Uncapped Liability",
+   "clause_text": "THE FOREGOING SENTENCE SHALL NOT LIMIT (1) THE OBLIGATIONS OF EITHER PARTY TO INDEMNIFY THE OTHER PARTY FROM AND AGAINST THIRD PARTY CLAIMS UNDER SECTION 11.1 OR 11.2, AS APPLICABLE, OR (2) DAMAGES AVAILABLE FOR A PARTY'S BREACH OF THE CONFIDENTIALITY AND NON-USE OBLIGATIONS IN ARTICLE 9.",
+   "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement"
+  },
+  {
+   "id": "cuad-20",
+   "category": "Uncapped Liability",
+   "clause_text": "Neither Party shall be liable to the other Party in contract, tort or otherwise, whatever the cause, for any loss of profit, business or goodwill or any indirect, incidental or consequential costs, damages or expenses of any kind, except for such loss attributable to breach of confidentiality.",
+   "source": "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT"
+  },
+  {
+   "id": "cuad-21",
+   "category": "Uncapped Liability",
+   "clause_text": "hereof, neither party may bring a claim or action regardless of form, arising out of or related to this Agreement, including any claim of fraud or misrepresentation, more than two years after the cause of action accrues or becomes known, whichever is later.",
+   "source": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement"
+  },
+  {
+   "id": "cuad-22",
+   "category": "Audit Rights",
+   "clause_text": "During the Term, and for a period of [ * ] thereafter, Google may audit Distributor's relevant records to confirm Distributor's compliance with this Agreement.",
+   "source": "WHITESMOKE,INC_11_08_2011-EX-10.26-PROMOTION AND DISTRIBUTION AGREEMENT"
+  },
+  {
+   "id": "cuad-23",
+   "category": "Audit Rights",
+   "clause_text": "Where necessary, on reasonable request, Dova's audit rights shall include interviewing Sales Representatives and other employees of Valeant.",
+   "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement"
+  },
+  {
+   "id": "cuad-24",
+   "category": "Audit Rights",
+   "clause_text": "Upon completion of such inspection, PPI shall not be entitled to inspect nor shall EKR be required to make available the records and books for any Calendar Year for which such inspection was previously undertaken.",
+   "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT "
+  },
+  {
+   "id": "cuad-25",
+   "category": "Insurance",
+   "clause_text": "Such insurance shall be with a reputable insurance company and where reasonably possible (taking into account the availability of such insurance) shall be maintained for not less than [**] ([**]) years following the expiry or termination of this Agreement.",
+   "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT "
+  },
+  {
+   "id": "cuad-26",
+   "category": "Insurance",
+   "clause_text": "Each Significant Subsidiary that is required to be organized or licensed as an insurance company in its jurisdiction of incorporation (each, an \"Insurance Subsidiary\" and collectively, the \"Insurance Subsidiaries\") is licensed",
+   "source": "MetLife, Inc. - Remarketing Agreement"
+  },
+  {
+   "id": "cuad-27",
+   "category": "Insurance",
+   "clause_text": "Motor Vehicle Insurance covering bodily injury, death of a person or property damage arising out of the ownership, maintenance or use of any motor vehicles in an amount not less than $1,000,000 combined single limit for personal and bodily injury and death.",
+   "source": "FTENETWORKS,INC_02_18_2016-EX-99.4-STRATEGIC ALLIANCE AGREEMENT"
+  },
+  {
+   "id": "cuad-28",
+   "category": "Minimum Commitment",
+   "clause_text": "A minimum of a $250,000.00 purchase order must be received by Company by the first of each month for a total (12) month period.",
+   "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT"
+  },
+  {
+   "id": "cuad-29",
+   "category": "Minimum Commitment",
+   "clause_text": "In each and every calendar year of this Agreement, CONSULTANT shall achieve a satisfactory record of play in a minimum of [* ****] professional golf association events on the SPGA and/or PGA tour (which shall include both the PGA and SPGA Tour Skins Games).",
+   "source": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT"
+  },
+  {
+   "id": "cuad-30",
+   "category": "Minimum Commitment",
+   "clause_text": "A Party shall have the right to terminate this Agreement before the end of the Term as follows:",
+   "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement"
+  }
+ ]
+}

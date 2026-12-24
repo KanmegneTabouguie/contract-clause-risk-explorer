@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+
+# Tooling caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local-only comms
+.env
+.env.*
+!.env.example
+credential.md
+linkedin-post.md
+linkedin-assets/
+
+# OS
+.DS_Store

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *" # nightly online lane
+  workflow_dispatch:
+
+jobs:
+  offline:
+    name: Offline gate (secret scan + ruff + mypy + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret scan
+        run: |
+          if git grep -nE "sk-[A-Za-z0-9_-]{20,}|(sk|pk)-lf-[A-Za-z0-9-]{8,}|R2_SECRET[A-Z_]*=.+|BEGIN[ A-Z]*PRIVATE KEY" -- . ':!*.lock'; then
+            echo "::error::Potential secret in tracked files"; exit 1
+          fi
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --group dev
+      - run: uv run ruff check .
+      - run: uv run mypy src tests evals
+      - run: uv run pytest -q
+
+  online:
+    name: Online eval (Track 2, opt-in - MVP-live)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Run Track-2 online eval if credentials are configured
+        env:
+          LITELLM_API_KEY: ${{ secrets.LITELLM_API_KEY }}
+        run: |
+          if [ -z "$LITELLM_API_KEY" ]; then
+            echo "No LLM credentials: Track-2 (tree vs baseline on the gold set) is skipped."
+            echo "The online lane is wired with MVP-live (story S8.2)."
+            exit 0
+          fi
+          uv sync --group dev --extra live
+          uv run python -m evals.golden
