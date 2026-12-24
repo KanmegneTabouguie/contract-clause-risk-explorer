@@ -7,7 +7,7 @@ from datetime import datetime
 
 from .application.explore import ExploreClause
 from .application.orchestrator import BoundedLoopOrchestrator
-from .application.ports import ClockPort, ExplorerLlmPort
+from .application.ports import ClockPort, ExplorerLlmPort, TracePort
 from .domain.models import Bounds
 from .infrastructure.audit import InMemoryAudit
 from .infrastructure.clock import FixedClock, SystemClock
@@ -21,9 +21,9 @@ FIXED_MOMENT = datetime.fromisoformat("2026-01-01T00:00:00+00:00")
 def build_explorer(model: str | None) -> ExplorerLlmPort:
     """The offline local screen by default; a LiteLLM explorer when a model is set."""
     if model:
-        from .infrastructure.live import LiveExplorer
+        from .infrastructure.live import LiteLLMExplorer
 
-        return LiveExplorer(model)
+        return LiteLLMExplorer(model)
     from .infrastructure.local import LocalExplorer
 
     return LocalExplorer()
@@ -35,11 +35,12 @@ def build_explore(
     clock: ClockPort | None = None,
     bounds: Bounds = DEFAULT_BOUNDS,
     audit: InMemoryAudit | None = None,
+    trace: TracePort | None = None,
 ) -> ExploreClause:
     return ExploreClause(
         BoundedLoopOrchestrator(explorer),
         clock=clock or SystemClock(),
-        trace=NoopTrace(),
+        trace=trace or NoopTrace(),
         audit=audit or InMemoryAudit(),
         bounds=bounds,
     )

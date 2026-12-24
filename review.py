@@ -5,6 +5,7 @@ import streamlit as st
 
 from contract_clause_risk_explorer.app import build_explore, build_explorer
 from contract_clause_risk_explorer.domain.models import Clause, HumanReview
+from contract_clause_risk_explorer.infrastructure.audit import InMemoryAudit
 
 st.set_page_config(page_title="Clause Risk Explorer", layout="centered")
 st.title("Clause Risk Explorer")
@@ -25,7 +26,8 @@ if st.button(
     st.session_state.pop("report", None)
     try:
         with st.spinner("Checking readings and citations…"):
-            explore = build_explore(build_explorer(model or None))
+            audit = st.session_state.setdefault("audit", InMemoryAudit())
+            explore = build_explore(build_explorer(model or None), audit=audit)
             st.session_state.report = explore.run(Clause(text=text))
         st.session_state.signature = signature
         st.session_state.pop("review", None)
@@ -62,13 +64,15 @@ if "report" in st.session_state:
         decision = st.selectbox("Decision", ["Accept flags", "Dismiss", "Escalate"])
         note = st.text_area("Review note")
         if st.form_submit_button("Record decision") and reviewer.strip():
-            st.session_state.review = HumanReview(
+            review = HumanReview(
                 report_id=report.report_id,
                 decision=decision.lower().replace(" ", "_"),
                 reviewer=reviewer.strip(),
                 note=note,
                 decided_at=datetime.now(UTC),
             )
+            st.session_state.audit.record_review(review)  # fail-closed: report was recorded
+            st.session_state.review = review
     if "review" in st.session_state:
         review = st.session_state.review
         st.success(f"Recorded {review.decision} for this session.")
