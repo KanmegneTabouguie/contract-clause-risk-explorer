@@ -65,9 +65,9 @@ def test_prompt_identity_on_every_generation() -> None:
     good = '{"likelihood":"med","impact":"high","quotes":["expire next month"]}'
     explorer = LiteLLMExplorer("stub", complete=_completion(_READING, good, sink))
     _run(explorer, "Options expire next month.")
-    names = {call["metadata"]["prompt"]["name"] for call in sink}
+    names = {call["metadata"]["prompt_identity"]["name"] for call in sink}
     assert names == {"clause.branch", "clause.score"}
-    assert all(call["metadata"]["prompt"]["hash"] for call in sink)
+    assert all(call["metadata"]["prompt_identity"]["hash"] for call in sink)
 
 
 def test_gateway_credentials_are_forwarded() -> None:

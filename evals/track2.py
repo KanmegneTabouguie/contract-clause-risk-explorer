@@ -41,6 +41,7 @@ class ModelResult:
     baseline_hits: int
     tree_tokens: int
     baseline_tokens: int
+    errors: int = 0
 
     @property
     def tree_recall(self) -> float:
@@ -59,10 +60,21 @@ def _readings(report: RiskReport) -> list[str]:
     return [r.reading for r in report.risks if r.kind == "span"]
 
 
-def build_llm_judge(model: str, complete: CompletionFn) -> JudgeFn:
+def build_llm_judge(
+    model: str,
+    complete: CompletionFn,
+    *,
+    api_base: str | None = None,
+    api_key: str | None = None,
+) -> JudgeFn:
     def judge(gold: GoldClause, surfaced: list[str]) -> bool:
         if not surfaced:
             return False
+        extra: dict[str, Any] = {}
+        if api_base:
+            extra["api_base"] = api_base
+        if api_key:
+            extra["api_key"] = api_key
         response = complete(
             model=model,
             temperature=0,
@@ -70,6 +82,7 @@ def build_llm_judge(model: str, complete: CompletionFn) -> JudgeFn:
             timeout=30,
             num_retries=0,
             response_format={"type": "json_object"},
+            **extra,
             messages=[
                 {
                     "role": "system",
@@ -106,19 +119,28 @@ def run_for_model(
     complete: CompletionFn,
     judge: JudgeFn,
     bounds: Bounds = DEFAULT_BOUNDS,
+    api_base: str | None = None,
+    api_key: str | None = None,
 ) -> ModelResult:
     clock = FixedClock(FIXED_MOMENT)
     tree_counter, base_counter = CountingCompletion(complete), CountingCompletion(complete)
-    tree = build_explore(LiteLLMExplorer(model, complete=tree_counter), clock=clock, bounds=bounds)
-    baseline = SinglePassBaseline(LiteLLMExplorer(model, complete=base_counter), clock=clock)
 
-    tree_hits = baseline_hits = 0
+    def explorer(counter: CountingCompletion) -> LiteLLMExplorer:
+        return LiteLLMExplorer(model, complete=counter, api_base=api_base, api_key=api_key)
+
+    tree = build_explore(explorer(tree_counter), clock=clock, bounds=bounds)
+    baseline = SinglePassBaseline(explorer(base_counter), clock=clock)
+
+    tree_hits = baseline_hits = errors = 0
     for case in gold:
         clause = Clause(text=case.clause_text)
-        if judge(case, _readings(tree.run(clause))):
-            tree_hits += 1
-        if judge(case, _readings(baseline.run(clause))):
-            baseline_hits += 1
+        try:  # a flaky call (429, bad JSON) costs one case, never the whole run
+            if judge(case, _readings(tree.run(clause))):
+                tree_hits += 1
+            if judge(case, _readings(baseline.run(clause))):
+                baseline_hits += 1
+        except Exception:  # noqa: BLE001 - provider/judge errors are tolerated and counted
+            errors += 1
     return ModelResult(
         model=model,
         n=len(gold),
@@ -126,6 +148,7 @@ def run_for_model(
         baseline_hits=baseline_hits,
         tree_tokens=tree_counter.total_tokens,
         baseline_tokens=base_counter.total_tokens,
+        errors=errors,
     )
 
 
@@ -154,10 +177,23 @@ def run_track2(
     judge_model: str = "tier-standard-azure",
     limit: int | None = None,
 ) -> dict[str, object]:
+    api_base: str | None = None
+    api_key: str | None = None
+    if complete is None:  # a real run: pull gateway credentials from the environment
+        from contract_clause_risk_explorer.infrastructure.settings import Settings
+
+        settings = Settings.from_env()
+        api_base = settings.litellm_base_url or None
+        api_key = settings.litellm_api_key or None
     complete = complete or _default_completion
-    judge = judge or build_llm_judge(judge_model, complete)
+    judge = judge or build_llm_judge(judge_model, complete, api_base=api_base, api_key=api_key)
     gold = load_gold_set()[:limit] if limit else load_gold_set()
-    results = [run_for_model(m, gold, complete=complete, judge=judge) for m in models]
+    results = [
+        run_for_model(
+            m, gold, complete=complete, judge=judge, api_base=api_base, api_key=api_key
+        )
+        for m in models
+    ]
     return {
         "models": {r.model: r.__dict__ | {"tree_recall": r.tree_recall,
                                           "baseline_recall": r.baseline_recall,
@@ -169,6 +205,17 @@ def run_track2(
 if __name__ == "__main__":  # pragma: no cover - online, opt-in
     import os
 
+    from contract_clause_risk_explorer.infrastructure.observability import enable_langfuse
+    from contract_clause_risk_explorer.infrastructure.settings import Settings
+
+    if enable_langfuse(Settings.from_env()):
+        print("Langfuse tracing: ON")
     tiers = tuple(os.environ.get("TRACK2_TIERS", ",".join(CANDIDATE_TIERS)).split(","))
-    out = run_track2(tiers, limit=int(os.environ.get("TRACK2_LIMIT", "0")) or None)
+    judge_model = os.environ.get("TRACK2_JUDGE", "tier-standard-azure")
+    out = run_track2(
+        tiers,
+        judge_model=judge_model,
+        limit=int(os.environ.get("TRACK2_LIMIT", "0")) or None,
+    )
     print(out["table"])
+    print(json.dumps(out["models"], indent=1))

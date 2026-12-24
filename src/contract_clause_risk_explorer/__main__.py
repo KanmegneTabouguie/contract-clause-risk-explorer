@@ -14,6 +14,11 @@ def main() -> None:
         parser.error("Pass a quoted clause or pipe it through stdin.")
 
     text = args.clause if args.clause is not None else sys.stdin.read()
+    if args.model:  # route generations to Langfuse when configured
+        from .infrastructure.observability import enable_langfuse
+        from .infrastructure.settings import Settings
+
+        enable_langfuse(Settings.from_env())
     explore = build_explore(build_explorer(args.model))
     try:
         report = explore.run(Clause(text=text))

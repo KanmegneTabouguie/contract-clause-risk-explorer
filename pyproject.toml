@@ -6,7 +6,7 @@ dependencies = ["pydantic>=2.10,<3"]
 
 [project.optional-dependencies]
 ui = ["streamlit>=1.41"]
-live = ["litellm>=1.55", "langfuse>=2.0"]
+live = ["litellm>=1.55", "langfuse>=4.7,<5"]
 
 [dependency-groups]
 dev = ["pytest>=8", "mypy>=1.13", "ruff>=0.9"]

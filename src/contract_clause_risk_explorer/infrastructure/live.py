@@ -72,7 +72,15 @@ class LiteLLMExplorer:
                 {"role": "user", "content": json.dumps(data)},
             ],
             response_format={"type": "json_object"},
-            metadata={"prompt": prompt.identity()},
+            metadata={
+                # not "prompt": that key is reserved by litellm's Langfuse
+                # prompt-management integration and would be rejected.
+                "prompt_identity": prompt.identity(),
+                "generation_name": prompt.name,
+                "trace_name": "clause-explore",
+                "version": prompt.version,
+                "tags": [f"{prompt.name}@{prompt.version}", prompt.digest],
+            },
             **extra,
         )
         content = response.choices[0].message.content
