@@ -200,6 +200,26 @@ versioned prompt's name and hash, so any run answers "which prompt produced this
 tree costs about 2.2 times the baseline's tokens; that cost is a quality bet, measured,
 not assumed.
 
+### Prompt management: Git, not Langfuse (and when I would flip)
+
+Langfuse has a Prompt Management feature, but I kept the prompts in a **Git registry**
+(`prompts.py`: name + version + sha256) and only **tag** their identity onto each
+generation. The reason: here prompts are **code, not content**. They encode the output
+schema and the untrusted-data instruction, so a prompt edit is a logic change - it should
+go through PR review and the deterministic gate, land atomically with the parser that
+depends on it, be reproducible from a checkout with no runtime fetch, and survive the
+offline CI gate. Editing a template without bumping the version changes the hash, so drift
+shows up in the diff. Langfuse still **sees** which prompt ran (the identity rides on the
+trace); it just does not **own** it.
+
+When I would flip to Langfuse Prompt Management: when prompts behave like **content edited
+outside the code lifecycle** - a non-engineer tuning them in a UI, hot-swapping a
+"production" version without a redeploy, or A-B testing prompts in production. The rule:
+**Git is master; mirror one-way to Langfuse if you want the UI, never two diverging
+sources.** Making Langfuse the master means a UI edit can drift from the repo - no longer
+reproducible from a checkout, not code-reviewed, and a runtime dependency that needs a
+cached fallback.
+
 ## What I take from it
 
 Giving a model room to explore is worth it only if you can see what it leaned on and

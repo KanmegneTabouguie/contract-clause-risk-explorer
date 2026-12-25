@@ -213,6 +213,27 @@ auto-heberge, taguee avec le nom et le hash du prompt versionne, pour que tout r
 a "quel prompt a produit ceci". L'arbre coute environ 2.2 fois les tokens de la reference ;
 ce cout est un pari sur la qualite, mesure, pas suppose.
 
+### Gestion des prompts : Git, pas Langfuse (et quand je basculerais)
+
+Langfuse a une fonctionnalite de Prompt Management, mais j'ai garde les prompts dans un
+**registre Git** (`prompts.py` : nom + version + sha256) et je ne fais que **taguer** leur
+identite sur chaque generation. La raison : ici les prompts sont du **code, pas du
+contenu**. Ils encodent le schema de sortie et l'instruction de donnees non fiables, donc
+un changement de prompt est un changement de logique : il doit passer par la revue de PR et
+la gate deterministe, arriver de maniere atomique avec le parseur qui en depend, etre
+reproductible depuis un checkout sans fetch au runtime, et survivre a la gate CI hors
+ligne. Modifier un template sans incrementer la version change le hash, donc la derive
+apparait dans le diff. Langfuse **voit** toujours quel prompt a tourne (l'identite est sur
+la trace) ; il ne le **possede** simplement pas.
+
+Quand je basculerais vers Langfuse Prompt Management : quand les prompts se comportent comme
+du **contenu edite hors du cycle de vie du code** - un non-ingenieur qui les ajuste dans une
+UI, un hot-swap d'une version "production" sans redeploiement, ou de l'A-B testing de
+prompts en production. La regle : **Git est le maitre ; miroir a sens unique vers Langfuse
+si on veut l'UI, jamais deux sources divergentes.** Faire de Langfuse le maitre signifie
+qu'une edition dans l'UI peut deriver du depot - plus reproductible depuis un checkout, pas
+revue par du code, et une dependance au runtime qui exige un fallback en cache.
+
 ## Ce que j'en retiens
 
 Donner au modele de la place pour explorer ne vaut la peine que si on voit sur quoi il
