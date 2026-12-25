@@ -148,6 +148,33 @@ rapport web soigne sans en construire un. Si un dashboard partageable etait la p
 cela justifierait a soi seul de prendre promptfoo ou Langfuse Experiments pour la voie
 souple.
 
+### Pourquoi Langfuse pour la voie souple, et pas promptfoo / deepeval / OpenAI-evals
+
+Pour la voie souple j'ai utilise **Langfuse Datasets et Experiments**. Quatre raisons,
+honnetement un melange d'adequation et de "c'etait deja la" :
+
+- **Deja en place et deja porteur des traces.** Langfuse est auto-heberge sur l'infra
+  partagee et recevait deja les traces de generation de la gateway. Un second outil d'eval
+  serait une nouvelle dependance pour un seul projet ; Langfuse n'a ajoute aucune infra.
+- **L'eval est a cote des traces** - chaque score d'item de dataset est lie a la trace qui
+  l'a produit, donc un score faible est a un clic des generations exactes qui ont rate.
+  promptfoo et deepeval donnent un rapport, mais deconnecte des traces de run.
+- **Il evalue le vrai pipeline, pas un prompt.** L'experiment de Langfuse prend n'importe
+  quelle fonction de tache, donc j'ai passe mon vrai pipeline hexagonal. promptfoo est
+  centre sur le prompt (il aurait fallu emballer mon pipeline dans un provider custom) ;
+  deepeval est centre sur la metrique (il aurait fallu construire le runner).
+- **Le dataset est une entite de premier plan, versionnee, annotable.** Mes labels sont le
+  jugement d'un seul auteur et devraient etre revus par un humain avec le temps ; Langfuse
+  gere l'annotation et la comparaison run-vs-run dans l'UI, et l'auto-hebergement garde le
+  texte des contrats dans le perimetre.
+
+Ou j'aurais choisi autrement : **promptfoo** pour une matrice prompt-et-modele rapide avec
+un rapport sans code ; **deepeval** pour des metriques de niveau recherche (G-Eval,
+fidelite, hallucination) pretes a l'emploi ; **OpenAI-evals** si je me standardisais sur
+les modeles OpenAI et son registre. Et la nuance qui compte : Langfuse n'est que la voie
+souple - la gate dure reste sur-mesure, car on ne bloque pas un merge sur un service
+heberge, et il ne peut pas affirmer un invariant au niveau du code.
+
 ## Les resultats, y compris ceux qui ne sont pas alles dans mon sens
 
 Le choix du modele n'etait pas une question de reputation. J'ai parametre l'eval par tier

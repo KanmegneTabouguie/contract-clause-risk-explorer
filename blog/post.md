@@ -136,6 +136,33 @@ control and determinism and version-controlled results, but there is no polished
 report unless I build one. If a shareable dashboard were the priority, that alone would
 justify reaching for promptfoo or Langfuse Experiments for the soft lane.
 
+### Why Langfuse for the soft lane, and not promptfoo / deepeval / OpenAI-evals
+
+For the soft lane I used **Langfuse Datasets and Experiments**. Four reasons, honestly a
+mix of fit and "it was already there":
+
+- **It was already stood up and already holding the traces.** Langfuse is self-hosted on
+  the shared infra and already received the generation traces from the gateway. A second
+  eval tool would be a new dependency for one project; Langfuse added no infrastructure.
+- **Eval sits next to the traces** - each dataset-item score links to the trace that
+  produced it, so a low score is one click from the exact generations that missed.
+  promptfoo and deepeval give a report, but disconnected from the run traces.
+- **It evaluates the real pipeline, not a prompt.** Langfuse's experiment takes any task
+  function, so I passed my actual hexagonal pipeline. promptfoo is prompt-centric (I would
+  have had to wrap my pipeline in a custom provider); deepeval is metric-centric (I would
+  still build the runner).
+- **The dataset is a first-class, versioned, annotatable entity.** My labels are one
+  author's judgement and should be human-reviewed over time; Langfuse supports annotation
+  and run-vs-run comparison in the UI, and self-hosting keeps the contract text
+  in-perimeter.
+
+Where I would have chosen differently: **promptfoo** for a fast prompt-and-model matrix
+with a zero-code report; **deepeval** for research-grade metrics (G-Eval, faithfulness,
+hallucination) off the shelf; **OpenAI-evals** if I were standardizing on OpenAI models
+and its registry. And the caveat that matters: Langfuse is only the soft lane - the hard
+gate stays bespoke, because you do not block a merge on a hosted service, and it cannot
+assert a code-level invariant.
+
 ## The findings, including the ones that did not go my way
 
 The model choice was not a reputation call. I parameterized the eval by model tier and
