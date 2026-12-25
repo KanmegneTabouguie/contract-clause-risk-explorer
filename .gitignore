@@ -21,3 +21,6 @@ linkedin-assets/
 
 # OS
 .DS_Store
+
+# Generated calibration worksheet (human scores live in Langfuse)
+bench/calibration-worksheet.md
