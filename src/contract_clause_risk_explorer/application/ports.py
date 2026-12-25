@@ -20,9 +20,15 @@ from ..domain.models import (
 
 
 class ExplorerLlmPort(Protocol):
-    """The two model-driven steps of the tree: propose, then rate."""
+    """The two model-driven steps of the tree: propose, then rate.
 
-    def branch(self, clause: Clause, width: int) -> list[CandidateReading]: ...
+    ``focus`` lets depth>1 deepen a surviving reading into sub-readings; depth 1
+    (the MVP) always passes ``None``.
+    """
+
+    def branch(
+        self, clause: Clause, width: int, focus: str | None = None
+    ) -> list[CandidateReading]: ...
     def score(self, clause: Clause, candidate: CandidateReading) -> RatedReading: ...
 
 

@@ -65,6 +65,24 @@ uv run --extra live python -m contract_clause_risk_explorer --model openai/gpt-4
 uv run --extra live python -m evals.track2   # needs LITELLM_API_KEY + LITELLM_BASE_URL
 ```
 
+## Measured results (proof)
+
+![The app: two grounded, cited risks for a termination-plus-exclusivity clause, with character offsets, the non-binding disclaimer, and the mandatory human-review form](proof/streamlit.png)
+
+- **Track 1** (`proof/golden.txt`): ungrounded-risk 0, grounding 100%, bounds,
+  abstention, injection-safe; **CUAD Recall@3 = 0.80**.
+- **Track 2** ([`bench/TRACK2.md`](bench/TRACK2.md)): ToT beats the fair baseline,
+  more on the weaker model (`tier-standard-azure` 0.909 vs 0.788, **+0.121**;
+  premium 0.879 vs 0.848, +0.031); the cheaper tier wins the model-selection call.
+- **Depth&gt;1** ([`bench/DEPTH.md`](bench/DEPTH.md)): an honest negative result -
+  fan-out (0.939) beats depth (0.788) at ~half the tokens, so depth&gt;1 is kept as an
+  opt-in capability, not the default.
+- **FinOps** ([`bench/FINOPS.md`](bench/FINOPS.md)): the tree costs ~2.2x the
+  baseline's tokens.
+
+Write-up: [blog/post.md](blog/post.md) (EN) · [blog/post.fr.md](blog/post.fr.md) (FR).
+Learning docs: [docs/learning/index.md](docs/learning/index.md).
+
 ## Checks
 
 ```sh

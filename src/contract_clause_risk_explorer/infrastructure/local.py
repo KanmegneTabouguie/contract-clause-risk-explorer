@@ -68,7 +68,10 @@ def _sentence_span(text: str, start: int, end: int) -> Span:
 
 
 class LocalExplorer:
-    def branch(self, clause: Clause, width: int) -> list[CandidateReading]:
+    def branch(
+        self, clause: Clause, width: int, focus: str | None = None
+    ) -> list[CandidateReading]:
+        # The rule screen is flat (no deepening); focus is accepted, not used.
         return [
             CandidateReading(
                 reading=_READINGS[category][0],

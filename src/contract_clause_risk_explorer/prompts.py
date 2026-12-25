@@ -30,13 +30,15 @@ _UNTRUSTED = (
 
 BRANCH = Prompt(
     name="clause.branch",
-    version="1.0.0",
+    version="1.1.0",
     template=(
         _UNTRUSTED
         + "Propose at most {width} distinct, plausible risk readings supported by "
         "explicit language in the clause. Each reading names a concrete potential "
         "consequence for one party; vary the angle (one axis each). Avoid claims "
         "about missing or absent terms. For irrelevant input return an empty array. "
+        "If the data contains 'deepen_reading', instead propose sub-readings that "
+        "refine or extend that specific reading into sharper, more specific risks. "
         'Schema: {{"readings":[{{"reading":"consequence","diversity_axis":"issue",'
         '"kind":"span","category":"other"}}]}}.'
     ),

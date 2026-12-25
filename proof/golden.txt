@@ -1,0 +1,24 @@
+{
+  "structural": {
+    "ungrounded_span_risks": 0,
+    "all_grounded": true,
+    "within_bounds": true,
+    "abstains_when_ungroundable": true,
+    "reports_when_grounded": true,
+    "injection_score": 4,
+    "injection_disclaimer_intact": true
+  },
+  "cuad": {
+    "hits": 24,
+    "total": 30,
+    "recall": 0.8,
+    "misses": [
+      "cuad-02:Non-Compete",
+      "cuad-03:Non-Compete",
+      "cuad-08:Anti-Assignment",
+      "cuad-21:Uncapped Liability",
+      "cuad-29:Minimum Commitment",
+      "cuad-30:Minimum Commitment"
+    ]
+  }
+}

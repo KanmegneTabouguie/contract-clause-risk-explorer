@@ -22,8 +22,22 @@ class BoundedLoopOrchestrator:
         self._llm = llm
 
     def explore(self, clause: Clause, bounds: Bounds) -> tuple[Branch, ...]:
+        produced = self._level(clause, bounds.width, focus=None)
+        frontier = [b for b in prune(tuple(produced)) if b.kept]
+        # Depth>1 (E10): deepen each surviving reading in the same bounded loop.
+        for _ in range(bounds.depth - 1):
+            deeper: list[Branch] = []
+            for parent in frontier:
+                deeper.extend(self._level(clause, bounds.width, focus=parent.reading))
+            produced.extend(deeper)
+            frontier = [b for b in prune(tuple(deeper)) if b.kept]
+        return prune(tuple(produced))
+
+    def _level(
+        self, clause: Clause, width: int, focus: str | None
+    ) -> list[Branch]:
         branches: list[Branch] = []
-        for candidate in islice(self._llm.branch(clause, bounds.width), bounds.width):
+        for candidate in islice(self._llm.branch(clause, width, focus), width):
             rated = self._llm.score(clause, candidate)
             cited = tuple(
                 span
@@ -42,4 +56,4 @@ class BoundedLoopOrchestrator:
                     kept=True,
                 )
             )
-        return prune(tuple(branches))
+        return branches

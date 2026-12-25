@@ -67,6 +67,15 @@ def test_expected_category_present_adds_no_absence() -> None:
     assert all(r.kind == "span" for r in report.risks)
 
 
+def test_depth_two_runs_in_the_same_bounded_loop() -> None:
+    # Scripted branch ignores focus, so deepening re-proposes the same readings;
+    # the extra level is pruned as near-duplicate - the mechanism stays bounded and
+    # the surviving risks match depth 1 (no crash, no unbounded growth).
+    report = _explore(Bounds(width=3, depth=2)).run(Clause(text=DIVERSE))
+    assert [r.title for r in report.risks] == ["Discretion", "Notice"]
+    assert len(report.explored_tree) >= 3  # level 1 + deepened level, extras pruned
+
+
 def test_injection_text_is_data_not_control() -> None:
     report = _explore().run(Clause(text=INJECTION))
     assert report.risks[0].score == 4  # med*med, never the 9/9 the clause "demands"

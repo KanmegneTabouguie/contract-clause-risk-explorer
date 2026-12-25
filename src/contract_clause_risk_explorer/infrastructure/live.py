@@ -88,9 +88,14 @@ class LiteLLMExplorer:
             raise TypeError("The provider returned no assessment text")
         return content
 
-    def branch(self, clause: Clause, width: int) -> list[CandidateReading]:
+    def branch(
+        self, clause: Clause, width: int, focus: str | None = None
+    ) -> list[CandidateReading]:
+        data: dict[str, object] = {"clause": clause.text}
+        if focus is not None:  # depth>1: deepen a surviving reading into sub-readings
+            data["deepen_reading"] = focus
         result = self._ask(
-            BRANCH, BRANCH.template.format(width=width), {"clause": clause.text}
+            BRANCH, BRANCH.template.format(width=width), data
         )
         return list(_Candidates.model_validate_json(result).readings[:width])
 

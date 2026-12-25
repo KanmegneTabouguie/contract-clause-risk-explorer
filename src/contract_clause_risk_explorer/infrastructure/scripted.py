@@ -66,7 +66,9 @@ _SCRIPTS: dict[str, tuple[tuple[CandidateReading, RatedReading], ...]] = {
 
 
 class ScriptedExplorer:
-    def branch(self, clause: Clause, width: int) -> list[CandidateReading]:
+    def branch(
+        self, clause: Clause, width: int, focus: str | None = None
+    ) -> list[CandidateReading]:
         script = _SCRIPTS.get(clause.text, ())
         return [candidate for candidate, _ in script][:width]
 
