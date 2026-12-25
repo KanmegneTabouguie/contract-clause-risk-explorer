@@ -117,12 +117,36 @@ les ports plus des adaptateurs injectables :
   les rapports reproductibles au byte pres.
 
 La voie deterministe tourne sous **pytest** et est la gate dure de merge en CI ; la voie
-en ligne tourne via `python -m evals.track2` / `evals.depth` et est directionnelle. Je
-l'ai construit sur-mesure pour deux raisons : les garanties structurelles (aucune citation
-inventee, une injection ne peut pas changer un score) sont des invariants au niveau du
-code qu'un outil d'eval generique ne peut pas affirmer, et le harnais lui-meme est
-l'artefact - il montre comment une eval LLM est rendue deterministe. Langfuse fournit les
-traces de generation pour les runs en ligne.
+en ligne tourne via `python -m evals.track2` / `evals.depth` et est directionnelle.
+Langfuse fournit les traces de generation pour les runs en ligne.
+
+### Quand faire du sur-mesure, et quand prendre un outil
+
+Le sur-mesure n'est pas automatiquement meilleur. Le guide honnete :
+
+- **Prendre un outil pret a l'emploi (promptfoo, deepeval, OpenAI-evals)** quand on veut
+  une matrice prompt-et-modele rapide avec des metriques standards (fidelite, pertinence,
+  contains, un rubric LLM), de l'iteration rapide, et **un rapport fourni d'office**. Ils
+  brillent quand le pass/fail entre deja dans une metrique qu'ils fournissent.
+- **Faire du sur-mesure** quand le pass/fail est un **invariant au niveau du code qu'aucun
+  kit ne vend** - une citation exacte au byte, une injection qui ne doit pas bouger un
+  score, un drapeau d'absence borne - ou quand il faut que ce soit deterministe comme
+  **gate de merge en CI** cablee a ses propres objets, ou quand le harnais lui-meme est un
+  livrable.
+- En pratique la bonne reponse est souvent **hybride** : sur-mesure pour la gate
+  structurelle dure, un outil (ou Langfuse Datasets and Experiments) pour la comparaison
+  de qualite modele plus souple et son reporting. C'est a peu pres ce qu'est ce projet.
+
+### Le vrai cout du sur-mesure : pas de rapport gratuit
+
+Un outil pret a l'emploi donne un dashboard automatiquement. Un harnais sur-mesure non -
+c'est le compromis. Le mien produit un **tableau qualite-vs-cout en markdown dans la
+console**, ecrit des **artefacts commites** (`bench/TRACK2.md`, `bench/DEPTH.md`,
+`bench/FINOPS.md`, `proof/golden.txt`), et envoie les generations en ligne a **Langfuse**.
+J'ai donc un controle exact, du determinisme et des resultats versionnes, mais pas de
+rapport web soigne sans en construire un. Si un dashboard partageable etait la priorite,
+cela justifierait a soi seul de prendre promptfoo ou Langfuse Experiments pour la voie
+souple.
 
 ## Les resultats, y compris ceux qui ne sont pas alles dans mon sens
 

@@ -107,11 +107,34 @@ injectable adapters:
   byte-reproducible.
 
 The deterministic lane runs under **pytest** and is the hard CI merge gate; the online
-lane runs as `python -m evals.track2` / `evals.depth` and is directional. I built it
-custom for two reasons: the structural guarantees (no invented quote, injection cannot
-change a score) are code-level invariants a generic eval tool cannot assert, and the
-harness itself is the artifact - it shows how an LLM eval is made deterministic. Langfuse
+lane runs as `python -m evals.track2` / `evals.depth` and is directional. Langfuse
 provides the generation traces for the online runs.
+
+### When to use bespoke, and when to reach for a tool
+
+Bespoke is not automatically better. The honest guide:
+
+- **Reach for an off-the-shelf tool (promptfoo, deepeval, OpenAI-evals)** when you want a
+  fast prompt-and-model matrix with standard metrics (faithfulness, relevancy, contains,
+  an LLM rubric), quick iteration, and **a report out of the box**. They shine when your
+  pass/fail already fits a metric they ship.
+- **Go bespoke** when your pass/fail is a **code-level invariant no kit sells** - a
+  byte-exact citation, an injection that must not move a score, a bounded absence flag -
+  or when you need it deterministic as a **CI merge gate** wired to your own objects, or
+  when the harness itself is a deliverable.
+- In practice the right answer is often **hybrid**: bespoke for the structural hard gate,
+  a tool (or Langfuse Datasets and Experiments) for the softer model-quality comparison
+  and its reporting. That is essentially what this project is.
+
+### The honest cost of bespoke: no free report
+
+A ready-made tool gives you a dashboard automatically. A bespoke harness does not - that
+is the trade. Mine outputs a **markdown quality-vs-cost table to the console**, writes
+**committed artifacts** (`bench/TRACK2.md`, `bench/DEPTH.md`, `bench/FINOPS.md`,
+`proof/golden.txt`), and sends the online generations to **Langfuse**. So I get exact
+control and determinism and version-controlled results, but there is no polished web
+report unless I build one. If a shareable dashboard were the priority, that alone would
+justify reaching for promptfoo or Langfuse Experiments for the soft lane.
 
 ## The findings, including the ones that did not go my way
 
