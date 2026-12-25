@@ -97,6 +97,20 @@ reports reproducible.
 - **Online lane** (directional): `uv run --extra live python -m evals.track2` and
   `evals.depth`; their logic is still unit-tested offline with stubs.
 
+The soft lane also produces a **shareable report artifact**: `evals/experiment.py` pushes
+the gold set as a **Langfuse Dataset** and logs the Tree-of-Thoughts run as a **Langfuse
+Experiment** (per-item traces + an LLM-judge score + run-vs-run comparison in the
+dashboard) - this is the hybrid in practice: bespoke for the gate, the tool for the
+comparison and the report.
+
+```sh
+uv run --extra live python -m evals.experiment   # needs gateway + Langfuse keys
+```
+
+(For a quick prompt/model matrix without the pipeline, an off-the-shelf tool like
+promptfoo is the alternative; here the Experiment is preferred because it runs the real
+pipeline.)
+
 Custom because the structural guarantees (no invented quote, injection cannot change a
 score) are code-level invariants a generic eval tool cannot assert - and the harness is
 itself the artifact. Langfuse supplies the generation traces for online runs.
