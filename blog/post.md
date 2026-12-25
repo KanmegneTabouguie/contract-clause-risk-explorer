@@ -90,6 +90,29 @@ different places, on purpose:
   circular - I would be grading the model against my own phrasing. The labels are one
   author's judgement, flagged as directional at this scale.
 
+### The evaluation harness
+
+The harness is **bespoke and in-repo** - not promptfoo, deepeval or OpenAI-evals. It is
+**one harness with two lanes**, and the trick that makes that possible is ports plus
+injectable adapters:
+
+- the eval targets an `ExplorerLlmPort`, so I plug in a **scripted explorer** (fixed
+  branch/score, no network) for the deterministic lane, or the **LiteLLM explorer** for
+  the online lane;
+- the live adapter takes an **injectable completion callable**, so tests feed canned
+  JSON and the real run feeds the gateway - same code path, zero network in CI;
+- an **injectable LLM judge** grades the un-formalizable metric online and is stubbed
+  offline;
+- a **token-counting wrapper** gives the cost column and a **fixed clock** makes reports
+  byte-reproducible.
+
+The deterministic lane runs under **pytest** and is the hard CI merge gate; the online
+lane runs as `python -m evals.track2` / `evals.depth` and is directional. I built it
+custom for two reasons: the structural guarantees (no invented quote, injection cannot
+change a score) are code-level invariants a generic eval tool cannot assert, and the
+harness itself is the artifact - it shows how an LLM eval is made deterministic. Langfuse
+provides the generation traces for the online runs.
+
 ## The findings, including the ones that did not go my way
 
 The model choice was not a reputation call. I parameterized the eval by model tier and

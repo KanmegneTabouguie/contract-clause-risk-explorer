@@ -99,6 +99,31 @@ trois sources differentes, volontairement :
   formulation. Les labels sont le jugement d'un seul auteur, signale comme directionnel
   a cette echelle.
 
+### Le harnais d'evaluation
+
+Le harnais est **sur-mesure et dans le depot** - pas promptfoo, deepeval ni
+OpenAI-evals. C'est **un seul harnais a deux voies**, et l'astuce qui le permet, ce sont
+les ports plus des adaptateurs injectables :
+
+- l'eval cible un `ExplorerLlmPort`, donc je branche un **explorer scripte** (branch/score
+  fixes, sans reseau) pour la voie deterministe, ou l'**explorer LiteLLM** pour la voie en
+  ligne ;
+- l'adaptateur live prend un **callable de completion injectable**, donc les tests
+  fournissent du JSON en dur et le vrai run interroge la gateway - meme chemin de code,
+  zero reseau en CI ;
+- un **juge LLM injectable** note la metrique non formalisable en ligne et est stubbe hors
+  ligne ;
+- un **wrapper qui compte les tokens** donne la colonne cout et une **horloge fixe** rend
+  les rapports reproductibles au byte pres.
+
+La voie deterministe tourne sous **pytest** et est la gate dure de merge en CI ; la voie
+en ligne tourne via `python -m evals.track2` / `evals.depth` et est directionnelle. Je
+l'ai construit sur-mesure pour deux raisons : les garanties structurelles (aucune citation
+inventee, une injection ne peut pas changer un score) sont des invariants au niveau du
+code qu'un outil d'eval generique ne peut pas affirmer, et le harnais lui-meme est
+l'artefact - il montre comment une eval LLM est rendue deterministe. Langfuse fournit les
+traces de generation pour les runs en ligne.
+
 ## Les resultats, y compris ceux qui ne sont pas alles dans mon sens
 
 Le choix du modele n'etait pas une question de reputation. J'ai parametre l'eval par tier

@@ -83,6 +83,24 @@ uv run --extra live python -m evals.track2   # needs LITELLM_API_KEY + LITELLM_B
 Write-up: [blog/post.md](blog/post.md) (EN) · [blog/post.fr.md](blog/post.fr.md) (FR).
 Learning docs: [docs/learning/index.md](docs/learning/index.md).
 
+## Evaluation harness
+
+Bespoke and in-repo (not promptfoo / deepeval / OpenAI-evals): **one harness, two
+lanes**, via ports + injectable adapters. The eval targets `ExplorerLlmPort`, so a
+**scripted explorer** (fixed branch/score, no network) drives the deterministic lane and
+the **LiteLLM explorer** drives the online lane; the live adapter takes an **injectable
+completion** (canned JSON in tests, the gateway in real runs) and an **injectable LLM
+judge** (stubbed offline); a token-counting wrapper gives cost and a fixed clock makes
+reports reproducible.
+
+- **Deterministic lane** (hard CI gate, no keys): `uv run pytest` + `evals/golden.py`.
+- **Online lane** (directional): `uv run --extra live python -m evals.track2` and
+  `evals.depth`; their logic is still unit-tested offline with stubs.
+
+Custom because the structural guarantees (no invented quote, injection cannot change a
+score) are code-level invariants a generic eval tool cannot assert - and the harness is
+itself the artifact. Langfuse supplies the generation traces for online runs.
+
 ## Checks
 
 ```sh
