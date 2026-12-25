@@ -78,6 +78,27 @@ grounding, sur un jeu sur-mesure de 33 clauses ambigues, juge par un LLM. Le tex
 clauses est du vrai CUAD ; je n'ai redige que la lecture plus risquee et le critere, donc
 l'eval n'est pas circulaire.
 
+### Les donnees, et d'ou vient le "correct"
+
+Le jeu de donnees est **CUAD** (Contract Understanding Atticus Dataset, CC BY 4.0) :
+510 vrais contrats commerciaux, 41 categories de clauses annotees par des experts avec
+des offsets de caracteres. Les cas de test et leur comportement attendu viennent de
+trois sources differentes, volontairement :
+
+- **Gates structurelles :** des clauses synthetiques faites main (une par sortie :
+  diverse, non groundee, non groundable, absence, injection). Pas de dataset ici car
+  l'attente est un invariant logique, pas un echantillon. "Aucune citation inventee ne
+  peut exister" et "une injection ne peut pas changer un score" sont prouves, pas
+  mesures.
+- **Detection (Recall@3) :** 30 vraies clauses CUAD, ou la reponse attendue est le
+  **label de categorie expert de CUAD** - une vraie verite terrain externe.
+- **Qualite du modele :** 33 clauses dont le texte est du vrai CUAD, mais dont la reponse
+  attendue (la lecture plus risquee) est **redigee par moi**. L'entree et la reponse
+  viennent de sources differentes a dessein : si j'ecrivais a la fois la clause et la
+  bonne reponse, l'eval serait circulaire - je noterais le modele contre ma propre
+  formulation. Les labels sont le jugement d'un seul auteur, signale comme directionnel
+  a cette echelle.
+
 ## Les resultats, y compris ceux qui ne sont pas alles dans mon sens
 
 Le choix du modele n'etait pas une question de reputation. J'ai parametre l'eval par tier

@@ -71,6 +71,25 @@ catch, which is exactly why a model path exists.
 bespoke set of 33 ambiguous clauses, judged by an LLM. The clause text is real CUAD; I
 authored only the riskier reading and the criterion, so the eval is not circular.
 
+### The data, and where "correct" comes from
+
+The dataset is **CUAD** (the Contract Understanding Atticus Dataset, CC BY 4.0): 510
+real commercial contracts with 41 expert-annotated clause categories and
+character-offset spans. The test cases and their expected behaviour come from three
+different places, on purpose:
+
+- **Structural gates:** hand-crafted synthetic clauses (one per exit: diverse,
+  ungrounded, all-ungroundable, absence, injection). There is no dataset here because
+  the expectation is a logical invariant, not a sample. "No invented quote can exist"
+  and "an injection cannot change a score" are proven, not measured.
+- **Detection (Recall@3):** 30 real CUAD clauses, where the expected answer is **CUAD's
+  own expert category label** - true external ground truth.
+- **Model quality:** 33 clauses whose text is real CUAD, but whose expected answer (the
+  riskier reading) **I authored**. The input and the answer come from different sources
+  deliberately: if I wrote both the clause and the right answer, the eval would be
+  circular - I would be grading the model against my own phrasing. The labels are one
+  author's judgement, flagged as directional at this scale.
+
 ## The findings, including the ones that did not go my way
 
 The model choice was not a reputation call. I parameterized the eval by model tier and
